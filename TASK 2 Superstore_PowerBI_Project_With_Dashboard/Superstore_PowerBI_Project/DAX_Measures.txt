@@ -1,0 +1,31 @@
+Total Sales = SUM(FactOrders[Sales])
+
+Total Profit = SUM(FactOrders[Profit])
+
+Total Orders = DISTINCTCOUNT(FactOrders[Order ID])
+
+Total Quantity = SUM(FactOrders[Quantity])
+
+Total Customers = DISTINCTCOUNT(FactOrders[CustomerKey])
+
+Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)
+
+Average Order Value = DIVIDE([Total Sales], [Total Orders], 0)
+
+Sales LY =
+CALCULATE([Total Sales], SAMEPERIODLASTYEAR(DimDate[Date]))
+
+YoY Sales Growth % =
+DIVIDE([Total Sales] - [Sales LY], [Sales LY], 0)
+
+Profit LY =
+CALCULATE([Total Profit], SAMEPERIODLASTYEAR(DimDate[Date]))
+
+YoY Profit Growth % =
+DIVIDE([Total Profit] - [Profit LY], [Profit LY], 0)
+
+Orders LY =
+CALCULATE([Total Orders], SAMEPERIODLASTYEAR(DimDate[Date]))
+
+YoY Orders Growth % =
+DIVIDE([Total Orders] - [Orders LY], [Orders LY], 0)

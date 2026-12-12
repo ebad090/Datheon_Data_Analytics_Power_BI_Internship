@@ -1,0 +1,14 @@
+{
+  "name": "Executive Blue",
+  "dataColors": [
+    "#1F77B4",
+    "#17A2B8",
+    "#2E7D32",
+    "#F39C12",
+    "#7E57C2",
+    "#D35400"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#17365D",
+  "tableAccent": "#1F77B4"
+}
