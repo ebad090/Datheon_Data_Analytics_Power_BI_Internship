@@ -1,0 +1,30 @@
+-- Replace 'telco_churn_cleaned' with the actual table name in Power BI.
+Total Customers = DISTINCTCOUNT('telco_churn_cleaned'[customerID])
+
+Churned Customers =
+CALCULATE(
+    DISTINCTCOUNT('telco_churn_cleaned'[customerID]),
+    'telco_churn_cleaned'[Churn] = "Yes"
+)
+
+Retained Customers =
+CALCULATE(
+    DISTINCTCOUNT('telco_churn_cleaned'[customerID]),
+    'telco_churn_cleaned'[Churn] = "No"
+)
+
+Churn Rate = DIVIDE([Churned Customers], [Total Customers], 0)
+
+Retention Rate = DIVIDE([Retained Customers], [Total Customers], 0)
+
+-- Calculated column for tenure cohorts:
+Tenure Group =
+SWITCH(
+    TRUE(),
+    'telco_churn_cleaned'[tenure] <= 12, "0-12 months",
+    'telco_churn_cleaned'[tenure] <= 24, "13-24 months",
+    'telco_churn_cleaned'[tenure] <= 36, "25-36 months",
+    'telco_churn_cleaned'[tenure] <= 48, "37-48 months",
+    'telco_churn_cleaned'[tenure] <= 60, "49-60 months",
+    "61-72 months"
+)
